@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Inspector</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Side panel specific styles */
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            min-height: 100vh;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <div class="toggle-switch-container">
+                    <label class="toggle-switch" for="inspectToggle">
+                        <input type="checkbox" id="inspectToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">Inspect Mode</span>
+                </div>
+                <button class="close-btn" id="closeBtn" title="Close CSS Inspector">✕</button>
+            </div>
+            
+            <!-- Bottom row: Title and upgrade button -->
+            <div class="header-bottom">
+                <h1 class="title">CSS Extractor</h1>
+                <button class="upgrade-btn">💎 Upgrade</button>
+            </div>
+        </div>
+
+        <!-- Status Card -->
+        <div class="status-card" id="statusCard">
+            <div class="status-content">
+                <div class="status-title" id="statusTitle">Ready to Inspect</div>
+                <div class="status-description" id="statusDescription">Click the toggle to start selecting elements</div>
+            </div>
+        </div>
+
+
+        <!-- Tab Navigation -->
+        <div class="tab-section">
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="css-extractor">CSS Extractor</button>
+                <button class="tab-btn" data-tab="color-palette">Color Palette</button>
+            </div>
+        </div>
+
+        <!-- CSS Extractor Tab Content -->
+        <div class="tab-content active" id="css-extractor-tab">
+            <!-- Format Selection -->
+            <div class="format-section">
+                <div class="section-title">Output Format</div>
+                <div class="format-grid">
+                    <button class="format-btn active" data-format="css">CSS</button>
+                    <button class="format-btn" data-format="less">
+                        Less
+                        <span class="premium-badge">PRO</span>
+                    </button>
+                    <button class="format-btn" data-format="sass">
+                        Sass
+                        <span class="premium-badge">PRO</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Palette Tab Content -->
+        <div class="tab-content" id="color-palette-tab">
+            <div class="color-palette-section">
+                <div class="section-title">Color Extraction</div>
+                <div class="section-description">
+                    Extract all colors from the current page automatically. No element selection required.
+                </div>
+                <button class="extract-btn" id="extractColorsBtn" title="Automatically scan the entire page for all colors used in CSS">
+                    <span class="extract-btn-icon">🎨</span>
+                    <span class="extract-btn-text">Extract Page Colors</span>
+                </button>
+                
+                <!-- Loading State -->
+                <div class="extraction-loading" id="extractionLoading">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">Scanning entire page for colors...</div>
+                    <div class="loading-subtext">Analyzing all CSS properties automatically</div>
+                </div>
+                
+                <!-- Filter and Sort Controls -->
+                <div class="color-controls" id="colorControls" style="display: none;">
+                    <div class="controls-section">
+                        <div class="control-group">
+                            <div class="control-label">Filter by Type</div>
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" data-filter="all" title="Show all colors">All</button>
+                                <button class="filter-btn" data-filter="background" title="Background colors">BG</button>
+                                <button class="filter-btn" data-filter="text" title="Text colors">Text</button>
+                                <button class="filter-btn" data-filter="border" title="Border colors">Border</button>
+                                <button class="filter-btn" data-filter="shadow" title="Shadow colors">Shadow</button>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <div class="control-label">Sort by</div>
+                            <div class="sort-controls">
+                                <select class="sort-select" id="sortSelect">
+                                    <option value="usage">Usage</option>
+                                    <option value="brightness">Brightness</option>
+                                    <option value="hue">Hue</option>
+                                </select>
+                                <button class="sort-order-btn" id="sortOrderBtn" title="Toggle sort order">
+                                    <span class="sort-icon">↓</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <button class="reset-btn" id="resetFiltersBtn" title="Reset all filters">
+                                <span class="reset-icon">↻</span>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Results Area -->
+                <div class="color-results" id="colorResults">
+                    <!-- Color grid will be populated here -->
+                </div>
+                
+                <!-- Keyboard Shortcuts Help -->
+                <div class="keyboard-shortcuts-hint" id="colorKeyboardHints" style="display: none;">
+                    <strong>Keyboard Shortcuts:</strong><br>
+                    <span class="shortcut-key">1-9</span> Copy color by number •
+                    <span class="shortcut-key">Ctrl+A</span> Copy all colors •
+                    <span class="shortcut-key">↑↓←→</span> Navigate colors •
+                    <span class="shortcut-key">Enter</span> Copy focused color
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Preview (CSS Extractor Tab) -->
+        <div class="code-section" id="codeSection">
+            <div class="code-header">
+                <div class="section-title">Generated Code</div>
+                <button class="copy-btn" id="copyBtn">📋 Copy</button>
+            </div>
+            <div class="code-preview" id="codePreview">
+.selected-element {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.selected-element:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Press <strong>Esc</strong> to exit • <a href="#" id="helpLink">Need help?</a>
+        </div>
+    </div>
+
+    <!-- Premium Token Modal -->
+    <div class="modal" id="premiumModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💎 Activate Premium</h3>
+                <button class="modal-close" id="premiumModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter your premium token to unlock Less and Sass generation:</p>
+                <input type="text" id="tokenInput" placeholder="FF-XXXXXXX-XXXXX" class="token-input">
+                <div class="purchase-section">
+                    <p class="purchase-text">Don't have a premium yet?</p>
+                    <a href="https://billyboco.gumroad.com/l/lnzys" target="_blank" class="btn btn-purchase">
+                        🛒 Get Premium Access
+                    </a>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="premiumModalCancel">Cancel</button>
+                    <button class="btn btn-primary" id="premiumModalActivate">Activate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Status Modal -->
+    <div class="modal" id="premiumStatusModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💎 Premium Status</h3>
+                <button class="modal-close" id="premiumStatusModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="premium-status-info">
+                    <div class="status-item">
+                        <span class="status-label">Status:</span>
+                        <span class="status-value premium-active">Active</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Features:</span>
+                        <span class="status-value">Less & Sass Generation</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-danger" id="premiumStatusDeactivate">Deactivate</button>
+                    <button class="btn btn-secondary" id="premiumStatusClose">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
