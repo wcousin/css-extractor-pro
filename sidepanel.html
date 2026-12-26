@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSS Magpie</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+    <header>
+        <h1><img src="icons/magpie.svg" alt="" width="32" height="32"> CSS Magpie</h1>
+        <div class="tabs" role="tablist">
+            <button role="tab" id="tab-code" aria-controls="view-code" aria-selected="true">Pick</button>
+            <button role="tab" id="tab-colors" aria-controls="view-colors" aria-selected="false">Colors</button>
+            <button role="tab" id="tab-snapshot" aria-controls="view-snapshot" aria-selected="false">Snapshot</button>
+        </div>
+    </header>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+    <div class="notice" id="renamed" hidden>
+        <p>CSS Extractor Pro is now CSS Magpie. Everything you used is still here, and it's all free.</p>
+        <button id="renamed-close">Got it</button>
+    </div>
+
+    <main id="view-code" role="tabpanel" aria-labelledby="tab-code">
+        <button class="primary" id="inspect" aria-pressed="false">Pick an element</button>
+        <div id="picked" hidden>
+            <h2 id="picked-name"></h2>
+            <p class="detail" id="picked-size"></p>
+        </div>
+        <div class="segments" id="formats" role="group" aria-label="Output format">
+            <button data-format="css">CSS</button>
+            <button data-format="scss">SCSS</button>
+            <button data-format="less">Less</button>
+            <button data-format="ai">For AI</button>
+        </div>
+        <pre id="code" tabindex="0" hidden></pre>
+        <button class="copy" id="copy-code" hidden></button>
+        <div class="contrast" id="contrast" hidden>
+            <span id="contrast-sample" aria-hidden="true">Aa</span>
+            <p id="contrast-text"></p>
+            <button id="contrast-fix" hidden></button>
+        </div>
+        <p class="empty" id="code-empty">Click "Pick an element", then click anything on the page. You can copy its CSS or a prompt for your AI tool.</p>
+    </main>
+
+    <main id="view-colors" role="tabpanel" aria-labelledby="tab-colors" hidden>
+        <button class="primary" id="scan">Get page colors</button>
+        <div id="palette" hidden>
+            <div class="chips" id="types" role="group" aria-label="Filter by type">
+                <button data-type="">All</button>
+                <button data-type="background">Background</button>
+                <button data-type="text">Text</button>
+                <button data-type="border">Border</button>
+                <button data-type="shadow">Shadow</button>
+            </div>
+            <div class="toolbar">
+                <label>Sort by
+                    <select id="sort">
+                        <option value="usage">Usage</option>
+                        <option value="brightness">Brightness</option>
+                        <option value="hue">Hue</option>
+                        <option value="saturation">Saturation</option>
+                    </select>
+                </label>
+                <button id="direction"></button>
+            </div>
+            <div class="toolbar">
+                <span id="count" role="status"></span>
+                <label>Copy all as
+                    <select id="export">
+                        <option value="">Choose…</option>
+                        <option value="css-variables">CSS variables</option>
+                        <option value="scss-variables">SCSS variables</option>
+                        <option value="json">JSON</option>
+                        <option value="plain-text">Plain text</option>
+                    </select>
+                </label>
+            </div>
+            <div class="grid" id="grid"></div>
+        </div>
+        <p class="empty" id="colors-empty">Collects every color the page uses: text, backgrounds, gradients, borders and shadows.</p>
+    </main>
+
+    <main id="view-snapshot" role="tabpanel" aria-labelledby="tab-snapshot" hidden>
+        <button class="primary" id="snap">Take a Snapshot</button>
+        <div id="snapshot" hidden>
+            <canvas id="snapshot-picture" role="img"></canvas>
+            <button class="copy" id="snapshot-copy">Copy for AI</button>
+            <button class="wide" id="snapshot-save">Save as image</button>
+            <button class="wide" id="snapshot-print">Print or save as PDF</button>
+        </div>
+        <p class="empty" id="snapshot-empty">Puts this page's colors, type, buttons and spacing on one sheet.</p>
+    </main>
+
+    <aside id="review" hidden>
+        <p>Is CSS Magpie useful? A review helps other people find it.</p>
+        <a href="https://chromewebstore.google.com/detail/ckfdeedfddockjadihfmimoinklmgfak/reviews" target="_blank" rel="noopener" id="review-link">Write a review</a>
+        <button id="review-close">No thanks</button>
+    </aside>
+
+    <footer>
+        <p>Free, with no account. Pages you inspect never leave your browser.</p>
+        <p><kbd>Esc</kbd> stop picking, <kbd>T</kbd> next tab, <kbd>1</kbd> to <kbd>9</kbd> copy a color</p>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="colorUtils.js"></script>
+    <script src="codegen.js"></script>
+    <script src="snapshot.js"></script>
+    <script src="sidepanel.js"></script>
+</body>
+</html>

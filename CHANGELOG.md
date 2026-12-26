@@ -1,9 +1,36 @@
 # Changelog
 
-All notable changes to CSS Extractor Pro will be documented in this file.
+All notable changes to CSS Magpie, formerly CSS Extractor Pro, will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [3.0.0] - Unreleased
+
+### Added
+- Copy for AI: a prompt with the element, its children and their styles.
+- Contrast check, with the nearest color that passes.
+- Snapshot: a page's colors, type, buttons and spacing on one sheet.
+
+### Changed
+- New name and look: CSS Extractor Pro is now CSS Magpie.
+- Everything is free. The premium codes, locked formats and purchase link are gone.
+- The extension reads a page only after you click its icon there. It no longer runs on every site.
+- Data saved by earlier versions is deleted on update.
+- New side panel with dark mode that fits any panel width.
+- Requires Chrome 123 or later.
+
+### Fixed
+- `align-items` and Tailwind shadows were missing from the output.
+- SCSS and Less lost horizontal padding and declared variables they never used.
+- Fractional sizes, some font names and Tailwind class names produced invalid CSS.
+- Large sizes were replaced with viewport units, and hover effects and transitions were invented.
+- SVG elements could not be selected.
+- Gradient and `oklch()` colors were not found, and translucent colors were left out of exports.
+- Text colors were counted up to nine times and listed as borders.
+- Palette results could be replaced by "No colors found" or carried over from another tab.
+- Number keys copied the wrong color after sorting or filtering.
+- The store package had its icons in the wrong folder.
 
 ## [2.0.0] - 2024-12-19
 
@@ -106,45 +133,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Multiple CSS format outputs
 - Copy to clipboard functionality
 - Side panel interface
-
----
-
-## Migration Guide
-
-### For Users
-- The extension now includes a new "Color Palette" tab
-- Click "Extract Page Colors" to get all colors from any webpage
-- Use filters and sorting to organize colors
-- Copy individual colors or export entire palettes
-- Keyboard shortcuts available for quick color copying
-
-### For Developers
-- New ColorScanner, ColorAnalyzer, and ColorConverter classes
-- Enhanced message passing between components
-- Improved error handling and logging
-- Comprehensive test suite available
-- Performance monitoring and metrics
-
----
-
-## Upcoming Features (Roadmap)
-
-- Color harmony analysis
-- Custom color palette creation
-- Color accessibility checking
-- Integration with design tools
-- Advanced color manipulation tools
-- Team collaboration features
-
----
-
-## Support
-
-For issues, feature requests, or questions:
-- GitHub Issues: [Create an issue](https://github.com/your-repo/css-extractor-pro/issues)
-- Email: support@example.com
-- Documentation: [User Guide](https://your-docs-site.com)
-
----
-
-*This changelog follows [Keep a Changelog](https://keepachangelog.com/) format.*

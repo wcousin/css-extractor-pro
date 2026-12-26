@@ -1,33 +1,7 @@
-# Development and testing files
-*.test.js
-*Test.js
-test-*.html
-test-*.js
-demo-*.js
-runAllTests.js
-runBasicTests.js
-TEST_IMPLEMENTATION_SUMMARY.md
-test-report.json
-basic-test-report.json
-validate-package.js
-
-# Development directories
-.vscode/
 node_modules/
-.kiro/
-
-# System files
+dist/
+*.zip
+*.log
 .DS_Store
 Thumbs.db
-*.log
-
-# Chrome Web Store packaging
-css-extractor-pro-v*/
-*.zip
-
-# Development configuration
-.chromestore-ignore
-
-# Temporary files
-*.tmp
-*.temp
+.vscode/

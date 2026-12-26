@@ -1,76 +1,44 @@
-# Chrome Web Store Listing
+# Chrome Web Store listing
 
-## Extension Name
-CSS Extractor Pro - Extract & Copy Clean CSS Code | Web Developer Tools
+**Title** (from the manifest): CSS Magpie: CSS Inspector with Copy for AI
 
-## Short Description (132 characters max)
-Extract clean CSS code from any webpage element & generate complete color palettes. Essential developer tool.
+**Short description** (from the manifest): Click anything on a website to copy its CSS, get its colors or hand it to your AI. Free, with no account.
 
-## Detailed Description
+**Category:** Developer Tools
 
-Transform your web development workflow with CSS Extractor Pro - the ultimate tool for extracting clean CSS code and generating comprehensive color palettes from any webpage.
+**Privacy policy:** https://github.com/wcousin/css-extractor-pro/blob/main/PRIVACY.md
 
-### 🎨 NEW: Complete Color Palette Extractor
-- **Instant Color Extraction**: Get all colors from any webpage with one click
-- **Smart Filtering**: Filter by background, text, border, and shadow colors
-- **Advanced Sorting**: Sort by usage frequency, brightness, hue, or saturation
-- **Multiple Export Formats**: CSS variables, JSON, plain text, and SCSS
-- **Usage Statistics**: See exactly how often each color is used
-- **Keyboard Shortcuts**: Quick copying with number keys (1-9)
+## Description
 
-### 🔧 CSS Code Extraction
-- **Element Inspector**: Click any element to extract its CSS
-- **Clean Code Output**: Get properly formatted, production-ready CSS
-- **Copy to Clipboard**: One-click copying with visual feedback
-- **Multiple Formats**: CSS, SCSS, and other format options
+See something you like on a website? Click it and copy the CSS.
 
-### ⚡ Performance & User Experience
-- **Lightning Fast**: Background preloading for instant results
-- **Large Page Optimized**: Handles pages with 10,000+ elements
-- **Memory Efficient**: Smart caching and automatic cleanup
-- **Error Resilient**: Graceful handling of restricted content
+CSS Magpie opens beside the page. Pick a button, card or heading and you get short, readable code instead of hundreds of computed values.
 
-### 🎯 Perfect For
-- **Web Developers**: Extract CSS for reference and debugging
-- **Designers**: Generate color palettes from design inspirations
-- **Content Creators**: Match brand colors and create themes
-- **Students**: Learn CSS by examining real websites
+WHAT YOU CAN DO
+• Copy any element as CSS, SCSS or Less
+• Copy it for AI: a ready-made prompt for Claude, ChatGPT, Cursor and similar tools
+• Collect every color on the page, then sort, filter and export them
+• Check whether text is easy to read against its background
+• Save a Snapshot: a site's colors, type and buttons on one page
 
-### 🔒 Privacy First
-- No data collection or external requests
-- All processing happens locally in your browser
-- Secure Chrome storage for caching
+FREE AND PRIVATE
+• No account, ads or paid version
+• It reads a page only after you click its icon there
+• Pages you inspect never leave your browser
 
-### ⌨️ Keyboard Shortcuts
-- **1-9**: Copy colors instantly
-- **Arrow Keys**: Navigate color grid
-- **Ctrl+A**: Copy all colors
-- **Escape**: Exit inspector mode
+HOW TO START
+1. Open a website and click the CSS Magpie icon.
+2. Choose "Pick an element".
+3. Click anything on the page, then copy.
 
-Boost your productivity and streamline your design workflow with CSS Extractor Pro!
+Formerly CSS Extractor Pro. It can't open Chrome's own pages or the Chrome Web Store.
 
-## Category
-Developer Tools
+## Privacy tab answers
 
-## Language
-English
-
-## Screenshots Needed
-1. Main interface showing both CSS Extractor and Color Palette tabs
-2. Color Palette extraction in action with filters and sorting
-3. CSS code extraction from a webpage element
-4. Export options for color palettes
-5. Keyboard shortcuts demonstration
-
-## Keywords
-css, extractor, color palette, web development, developer tools, css inspector, color picker, design tools, web design, frontend development
-
-## Privacy Policy
-This extension does not collect, store, or transmit any personal data. All processing is done locally within your browser.
-
-## Support Website
-https://github.com/your-repo/css-extractor-pro
-
-## Version History
-- v2.0.0: Major update with Color Palette Extractor, instant loading, advanced filtering
-- v1.1.2: CSS extraction and element inspection features
+- **Single purpose:** Show the CSS, colors and design style of the page the user is viewing.
+- **activeTab:** Read the page only after the user clicks the icon.
+- **scripting:** Run the element picker and page scan on that page.
+- **sidePanel:** Show results beside the page.
+- **storage:** Remember the output format, a copy count and which notices were seen. Delete data saved by older versions.
+- **Remote code:** None.
+- **Data collected:** None.
